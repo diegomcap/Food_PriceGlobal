@@ -1,0 +1,19 @@
+name: DMLabs Public Analytics Privacy
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/dmlabs-public-analytics-v2]
+permissions:
+  contents: read
+jobs:
+  privacy-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --experimental-strip-types --test tests/dmlabs-public-analytics.test.mjs

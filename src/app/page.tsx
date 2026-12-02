@@ -1,6 +1,7 @@
 'use client';
 
 import { Navbar } from '@/components/layout/Navbar';
+import { PublicAnalytics } from '@/components/home/PublicAnalytics';
 import { Hero } from '@/components/home/Hero';
 import SpotOffersTicker from '@/components/dashboard/SpotOffersTicker';
 import MarketAlertsSection from '@/components/dashboard/MarketAlertsSection';
@@ -63,6 +64,7 @@ export default function Home() {
         <ContactSection />
       </main>
 
+      <PublicAnalytics />
       <Footer />
     </div>
   );
